@@ -237,3 +237,23 @@ obx_export_tf_preprocess_only = config.define_bool_state(
         'is majorly used for debugging.'
     ),
 )
+
+obx_export_preprocessors_only = config.define_bool_state(
+    name='obx_export_preprocessors_only',
+    default=bool_env('OBX_EXPORT_PREPROCESSORS_ONLY', False),
+    help_str=(
+        'If it is True, the export will only export the '
+        'servering_config.preprocessors instead of the whole model. This mode '
+        'is majorly used for debugging.'
+    ),
+)
+
+obx_export_postprocessors_only = config.define_bool_state(
+    name='obx_export_postprocessors_only',
+    default=bool_env('OBX_EXPORT_POSTPROCESSORS_ONLY', False),
+    help_str=(
+        'If it is True, the export will only export the'
+        ' servering_config.post_processors instead of the whole model. This'
+        ' mode is majorly used for debugging.'
+    ),
+)
