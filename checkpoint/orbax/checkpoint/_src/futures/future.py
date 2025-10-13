@@ -19,6 +19,7 @@ import time
 from typing import Any, Callable, Coroutine, Optional, Sequence
 
 from absl import logging
+import jax
 from orbax.checkpoint._src import asyncio_utils
 from orbax.checkpoint._src.futures import signaling_client
 from orbax.checkpoint._src.futures import synchronization
@@ -210,6 +211,19 @@ class ChainedFuture:
         time_elapsed,
     )
     self._cb()
+
+
+class JaxBlockUntilReadyFuture(Future):
+  """A future that blocks until JAX array results are ready."""
+
+  def __init__(self, result_pytree: Any):
+    super().__init__()
+    self._result_pytree = result_pytree
+
+  def result(self, timeout: Optional[int] = None) -> Any:
+    del timeout  # not supported
+    jax.block_until_ready(self._result_pytree)
+    return self._result_pytree
 
 
 class _SignalingThread(threading.Thread):
